@@ -1,7 +1,7 @@
-## Interface: 120001
+## Interface: 120107, 11509, 16001
 ## Title: !funcdebug
 ## Notes: Development debug tool
 ## Author: Eyevou
-## Version: 001
+## IconTexture: Interface\AddOns\!funcdebug\Images\ICON_BUTTON_32x32.tga
 main.xml
 main.lua

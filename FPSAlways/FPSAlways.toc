@@ -1,0 +1,6 @@
+## Interface: 120107, 50504, 20506, 11509, 16001
+## Title: FPSAlways
+## IconTexture: Interface\AddOns\FPSAlways\images\icon.tga
+## Notes: Always show your FPS!
+## Author: Eyevou
+main.lua

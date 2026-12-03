@@ -1,4 +1,4 @@
-## Interface: 120001
+## Interface: 120107, 16001
 ## Title: NoTargetCombatCircle
 ## Notes: A Circle will appear around you if you are in combat and have no target
 ## Author: Eyevou

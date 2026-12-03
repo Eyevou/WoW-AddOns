@@ -1,0 +1,6 @@
+## Interface: 120107, 16001
+## Title: Freemium
+## Notes: Automatically removes annoyances from the game.
+## Author: Eyevou
+## IconTexture: Interface\AddOns\Freemium\Images\icon.tga
+main.lua

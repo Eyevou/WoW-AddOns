@@ -2,7 +2,7 @@
 	..\FrameXML\UI.xsd">
 	<Frame name="funcdebug_Frame" toplevel="true" frameStrata="MEDIUM" enableMouse="true" hidden="true" parent="UIParent" enableKeyboard="true">
 		<Size>
-			<AbsDimension x="0" y="0"/>
+			<AbsDimension x="25" y="25"/>
 		</Size>
 		<Anchors>
 			<Anchor point="RIGHTCENTER"/>
@@ -15,7 +15,7 @@
 				<Anchors>
 					<Anchor point="TOP" relativeTo="PlayerFrame">
 						<Offset>
-							<AbsDimension x="55" y="-5"/>
+							<AbsDimension x="45" y="-5"/>
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -37,6 +37,12 @@
 					</Anchor>
 				</Anchors>
 				<Scripts>
+				<OnEnter>
+				    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    				GameTooltip:SetText("Toggle Sound", 1, 1, 1)
+    				GameTooltip:AddLine("Enable/Disable all sounds.", nil, nil, nil, true)
+    				GameTooltip:Show()
+				</OnEnter>
 				<OnLoad>
 					if (GetCVar("Sound_EnableAllSound")) == "1" then
 						funcdebug_SoundCheck:SetChecked(true)
@@ -63,11 +69,17 @@
 					</Anchor>
 				</Anchors>
 				<Scripts>
-				<OnLoad>
-					if (GetCVar("scriptErrors")) == "1" then
-						funcdebug_DisplayLUA:SetChecked(true)
-					end
-				</OnLoad>
+					<OnEnter>
+						GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    					GameTooltip:SetText("LUA Errors", 1, 1, 1)
+    					GameTooltip:AddLine("Enable/Disable LUA script errors.", nil, nil, nil, true)
+    					GameTooltip:Show()
+					</OnEnter>
+					<OnLoad>
+						if (GetCVar("scriptErrors")) == "1" then
+							funcdebug_DisplayLUA:SetChecked(true)
+						end
+					</OnLoad>
 					<OnClick>
 						if GetCVar("scriptErrors") == "1" then
 							SetCVar("scriptErrors",0)
@@ -77,50 +89,20 @@
 					</OnClick>
 				</Scripts>
 			</CheckButton>
-			<Button name="funcdebug_LeavePartyX" inherits="UIPanelButtonTemplate" text="X">
+			<Button name="funcdebug_LeavePartyX" inherits="UIPanelButtonTemplate" text=" X ">
 				<Size>
-					<AbsDimension x="20" y="20"/>
+					<AbsDimension x="23" y="21"/>
 				</Size>
 				<Anchors>
 					<Anchor point="TOP" relativeTo="funcdebug_ReloadUI">
 						<Offset>
-							<AbsDimension x="60" y="-25"/>
+							<AbsDimension x="60" y="-20"/>
 						</Offset>
 					</Anchor>
 				</Anchors>
 				<Scripts>
 					<OnClick>
-						C_PartyInfo.LeaveParty()
-					</OnClick>
-				</Scripts>
-			</Button>
-		</Frames>
-		<Scripts>
-		</Scripts>
-	</Frame>
-
-<Frame name="funcdebug_ConvertToRaidButton" toplevel="true" frameStrata="HIGH" enableMouse="true" hidden="true" parent="LFGListFrame" enableKeyboard="true">
-		<Size>
-			<AbsDimension x="0" y="0"/>
-		</Size>
-		<Anchors>
-			<Anchor point="RIGHTCENTER"/>
-		</Anchors>
-		<Frames>
-			<Button name="funcdebug_MakeRaidO" inherits="UIPanelButtonTemplate" text="Convert?">
-				<Size>
-					<AbsDimension x="90" y="20"/>
-				</Size>
-				<Anchors>
-					<Anchor point="TOP" relativeTo="LFGListFrame">
-						<Offset>
-							<AbsDimension x="80" y="-125"/>
-						</Offset>
-					</Anchor>
-				</Anchors>
-				<Scripts>
-					<OnClick>
-						C_PartyInfo.ConvertToRaid()
+						funcdebug_LeavePartyCheck()
 					</OnClick>
 				</Scripts>
 			</Button>

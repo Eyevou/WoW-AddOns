@@ -1,0 +1,33 @@
+## Interface: 120107
+## Title: Rapid ReQueue
+## Notes: Opens the PVE Frame to quickly jump back into random dungeons!
+## Author: Eyevou
+## IconTexture: Interface\AddOns\RapidRequeue\Images\icon.tga
+
+## SavedVariables: RapidReQueue_Global
+## SavedVariablesPerCharacter: RapidReQueue_PerChar
+
+## Locale Files
+Locale/enUS.lua
+Locale/enGB.lua
+Locale/deDE.lua
+Locale/esMX.lua
+Locale/ruRU.lua
+
+## Dungeon Files
+Data/01_Vanilla.lua
+Data/02_TBC.lua
+Data/03_Wrath.lua
+Data/04_Cata.lua
+Data/05_Mists.lua
+Data/06_Warlords.lua
+Data/07_Legion.lua
+Data/08_BFA.lua
+Data/09_Shadowlands.lua
+Data/10_Dragonflight.lua
+Data/11_TWW.lua
+Data/12_Midnight.lua
+
+## Main Content
+main.lua
+main.xml
