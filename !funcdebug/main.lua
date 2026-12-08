@@ -1,16 +1,18 @@
 local f = CreateFrame("Frame", "funcdebug_Frame", UIParent)
+
 f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("RAID_ROSTER_UPDATE")
 f:RegisterEvent("GROUP_FORMED")
 f:RegisterEvent("GROUP_LEFT")
-f:RegisterEvent("PLAYER_LOSES_VEHICLE_DATA")
-f:RegisterEvent("PLAYER_GAINS_VEHICLE_DATA")
+--f:RegisterEvent("PLAYER_LOSES_VEHICLE_DATA")
+--f:RegisterEvent("PLAYER_GAINS_VEHICLE_DATA")
 f:RegisterEvent("PLAYER_REGEN_ENABLED")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:RegisterEvent("PET_BATTLE_OPENING_START")
 f:RegisterEvent("PET_BATTLE_OVER")
 f:RegisterEvent("PLAYER_IN_COMBAT_CHANGED")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
+--f:RegisterEvent("VEHICLE_UPDATE")
 
 if select(4, GetBuildInfo()) > 120000 then
 	IsRetail = true
@@ -51,14 +53,13 @@ local function funcdebug_Frame_OnEvent(self, event, ...)
 	--		funcdebug_ConvertToRaidButton:Hide()
 		end
 	end
-	if event == "PLAYER_LOSES_VEHICLE_DATA" or event == "PET_BATTLE_OVER" then
+	if event == "PET_BATTLE_OVER" then
 		funcdebug_Frame:Show()
-		--print("PLAYER_LOSES_VEHICLE_DATA")
 	end
-	if event == "PLAYER_GAINS_VEHICLE_DATA" or event == "PET_BATTLE_OPENING_START" then
+	if event == "PET_BATTLE_OPENING_START" then
 		funcdebug_Frame:Hide()
-		--print("PLAYER_GAINS_VEHICLE_DATA")
 	end
+
 	if event == "PLAYER_ENTERING_WORLD" then
 		if IsClassic then
 			LFGListingFrame:HookScript("OnShow", function(self) LFGListingActivityView_OnPlayStyleSelectedInternal(LFGListingFrameActivityView, 2) end)
@@ -72,6 +73,17 @@ function funcdebug(arg1)
 end
 
 function funcdebug_Frame_OnUpdate()
+	if funcdebug_Frame:IsShown() then
+		if OverrideActionBar:IsShown() and OverrideActionBarTrigger == nil then
+			funcdebug_Frame:Hide()
+			OverrideActionBarTrigger = true
+		end
+	else
+		if not OverrideActionBar:IsShown() and OverrideActionBarTrigger == true then
+			funcdebug_Frame:Show()
+			OverrideActionBarTrigger = nil
+		end
+	end
 end
 
 function funcdebug_LeavePartyCheck()
